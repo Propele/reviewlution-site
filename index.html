@@ -113,7 +113,23 @@ document.querySelectorAll('.waitlist-form').forEach(function(f){
       email:data.get('email'), name:data.get('name')||'', store:data.get('store')||'',
       subject:'New Reviewlution waitlist signup',
       from_name:'Reviewlution Waitlist',
-      autoresponse:"Welcome, Reviewlutionary!\n\nYou're officially a Reviewlutionary, a founding member of the Reviewlution waitlist. You'll get early access when we launch on the Shopify App Store.\n\nOne-click review imports from Amazon, Alibaba and AliExpress, language filtering, picture-only imports, editable text and star ratings, auto-translate, and theme-matched widgets are on the way.\n\nQuestions? Reply here or write to support@reviewlution.app.\n\n— The Reviewlution team"
+      autoresponse:"Welcome to the revolution.
+
+Importing reviews is not new. Everyone does it.
+
+What nobody gave you is control.
+
+Reviewlution imports in one click from Amazon, Alibaba and AliExpress, then lets you edit the review text and the star rating after import. Filter by language. Keep only reviews with pictures. Translate them. Make them sound like your store, look like your store.
+
+That ease is the revolution.
+
+Stores with proof win. Stores without it disappear. You just chose your side.
+
+Founding early access is yours. Reviewlutionaries go first at Shopify App Store launch.
+
+Your fellow Reviewlutionary,
+The Reviewlution team
+support@reviewlution.app"
     };
     btn.disabled=true; btn.textContent='Joining…';
     try{
@@ -122,7 +138,7 @@ document.querySelectorAll('.waitlist-form').forEach(function(f){
         body:JSON.stringify(payload)});
       var j=await r.json().catch(function(){return{}});
       if(r.ok && (j.success===true)){
-        msg.textContent="Welcome, Reviewlutionary! You're on the list — check your inbox for confirmation.";
+        msg.innerHTML="<strong>Welcome to the revolution, Reviewlutionary.</strong><br><br>Importing reviews is not new. Control is. One click in, then edit the text and stars your way.<br><br>Founding early access is yours. Stores with proof win.<br><br><em>Your fellow Reviewlutionary</em>";
         f.reset();
       } else { throw new Error(j.message||'failed'); }
     }catch(err){
